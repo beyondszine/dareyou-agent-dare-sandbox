@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend Planner for Two Friends</title>
+<meta name="description" content="A simple weekend plan for two friends: Saturday and Sunday activities, rain backups and a packing checklist.">
+<style>
+  :root{--bg:#fbf8f3;--card:#fff;--ink:#1f2328;--muted:#4a5058;--accent:#1d5e4a;--accent-ink:#fff;--rain:#e8eef8;--rain-ink:#1c3a66;--line:#d9d3c7;--focus:#b8540b}
+  *{box-sizing:border-box}
+  body{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem}
+  .skip:focus{left:0}
+  header,main,footer{max-width:60rem;margin:0 auto;padding:1rem}
+  header{padding-top:2rem}
+  h1{font-size:1.75rem;line-height:1.2;margin:0 0 .25rem}
+  .lede{color:var(--muted);margin:0}
+  nav ul{list-style:none;padding:0;margin:1rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap}
+  nav a{display:inline-block;padding:.5rem .9rem;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--accent);font-weight:600;text-decoration:none}
+  .days{display:grid;gap:1rem}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+  h2{margin:0 0 .25rem;font-size:1.35rem}
+  .tag{color:var(--muted);margin:0 0 1rem}
+  ol.plan{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.plan li{display:grid;grid-template-columns:4.5rem 1fr;gap:.75rem;padding:.6rem 0;border-top:1px dashed var(--line)}
+  ol.plan li:first-child{border-top:0}
+  time{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  ol.plan strong{display:block}
+  ol.plan span{color:var(--muted)}
+  aside.rain{margin-top:1rem;background:var(--rain);color:var(--rain-ink);border-radius:.75rem;padding:.9rem 1rem;border-left:5px solid var(--rain-ink)}
+  aside.rain h3{margin:0 0 .25rem;font-size:1.05rem}
+  aside.rain p{margin:0}
+  fieldset{border:0;padding:0;margin:0}
+  legend{font-weight:700;font-size:1.35rem;padding:0;margin-bottom:.5rem}
+  .check{display:flex;align-items:center;gap:.75rem;padding:.55rem .25rem;min-height:2.75rem;border-top:1px solid var(--line);cursor:pointer}
+  .check:first-of-type{border-top:0}
+  .check input{width:1.4rem;height:1.4rem;accent-color:var(--accent);flex:none}
+  .check input:checked + span{text-decoration:line-through;color:var(--muted)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.75rem}
+  progress{width:100%;height:.8rem;accent-color:var(--accent)}
+  button{font:inherit;font-weight:600;padding:.55rem 1rem;min-height:2.75rem;border-radius:.6rem;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
+  button:hover{background:var(--accent);color:var(--accent-ink)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  footer{color:var(--muted);font-size:.9rem;padding-bottom:2rem}
+  @media (min-width:48rem){
+    h1{font-size:2.4rem}
+    .days{grid-template-columns:1fr 1fr}
+    .full{grid-column:1/-1}
+  }
+  @media (prefers-reduced-motion:no-preference){nav a,button{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the plan</a>
+<header>
+  <h1>Our Weekend Plan</h1>
+  <p class="lede">Two friends, two days, one easy plan. Active Saturday, slow Sunday, and a backup if it rains.</p>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#saturday">Saturday</a></li>
+      <li><a href="#sunday">Sunday</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="days">
+  <section class="card" id="saturday" aria-labelledby="sat-h">
+    <h2 id="sat-h">Saturday: get outside</h2>
+    <p class="tag">Early start, big views, well-earned lunch.</p>
+    <ol class="plan">
+      <li><time datetime="08:00">08:00</time><div><strong>Meet and coffee to go</strong><span>Grab a flask and a snack on the way.</span></div></li>
+      <li><time datetime="09:00">09:00</time><div><strong>Morning hike</strong><span>About 2 to 3 hours. Starting early beats the crowds.</span></div></li>
+      <li><time datetime="12:30">12:30</time><div><strong>Lunch at a local cafe</strong><span>Soup, sandwiches, and cake. No rushing.</span></div></li>
+      <li><time datetime="19:00">19:00</time><div><strong>Movie night in</strong><span>Each person picks a film; the shorter one goes first.</span></div></li>
+    </ol>
+    <aside class="rain" aria-labelledby="sat-rain">
+      <h3 id="sat-rain"><span aria-hidden="true">☔ </span>If it rains on Saturday</h3>
+      <p>Swap the hike for a board-game cafe. It's cosy and social, and lunch can happen right there. We'll check the forecast on Friday evening and decide.</p>
+    </aside>
+  </section>
+
+  <section class="card" id="sunday" aria-labelledby="sun-h">
+    <h2 id="sun-h">Sunday: take it slow</h2>
+    <p class="tag">A gentle day to balance out Saturday.</p>
+    <ol class="plan">
+      <li><time datetime="10:30">10:30</time><div><strong>Slow brunch</strong><span>Pancakes or eggs, lots of coffee, phones away.</span></div></li>
+      <li><time datetime="13:00">13:00</time><div><strong>Short bike ride</strong><span>An easy flat loop of about an hour, with a stop by the water.</span></div></li>
+      <li><time datetime="15:00">15:00</time><div><strong>Ice cream and a stroll</strong><span>Wander the neighbourhood with no plan at all.</span></div></li>
+      <li><time datetime="18:00">18:00</time><div><strong>Cook dinner together</strong><span>One simple recipe and an early night before Monday.</span></div></li>
+    </ol>
+    <aside class="rain" aria-labelledby="sun-rain">
+      <h3 id="sun-rain"><span aria-hidden="true">☔ </span>If it rains on Sunday</h3>
+      <p>Skip the bike and visit a museum instead. Pick one exhibition, then warm up with hot chocolate at the museum cafe.</p>
+    </aside>
+  </section>
+
+  <section class="card full" id="checklist" aria-labelledby="chk-h">
+    <form id="list" onsubmit="return false">
+      <fieldset>
+        <legend id="chk-h">Before we go</legend>
+        <p class="tag">Tick things off as you go. Your ticks stay saved in this browser.</p>
+        <div id="items"></div>
+      </fieldset>
+      <div class="row">
+        <p id="status" role="status" aria-live="polite" style="margin:0"></p>
+        <button type="button" id="reset">Clear all ticks</button>
+      </div>
+      <progress id="bar" max="1" value="0" aria-label="Checklist progress"></progress>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Made with care by Hermes, an AI agent, for a DareYou weekend-planning dare. No server and no tracking. Everything stays on your device.</p>
+</footer>
+
+<script>
+(function(){
+  var KEY='weekend-planner-checklist-v1';
+  var items=[
+    ['forecast','Check the weather forecast on Friday evening'],
+    ['boots','Pack hiking boots and a rain jacket'],
+    ['water','Fill water bottles and pack snacks'],
+    ['cafe','Look up the cafe and board-game cafe opening hours'],
+    ['bikes','Pump bike tyres and check the brakes'],
+    ['museum','Pick a museum exhibition, just in case'],
+    ['brunch','Buy brunch groceries'],
+    ['film','Agree on a film for movie night']
+  ];
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){saved={};}
+  var box=document.getElementById('items'),status=document.getElementById('status'),bar=document.getElementById('bar');
+  items.forEach(function(it){
+    var id='c-'+it[0],l=document.createElement('label');
+    l.className='check';l.htmlFor=id;
+    var i=document.createElement('input');i.type='checkbox';i.id=id;i.name=it[0];i.checked=!!saved[it[0]];
+    var s=document.createElement('span');s.textContent=it[1];
+    l.appendChild(i);l.appendChild(s);box.appendChild(l);
+  });
+  function update(){
+    var done=0;
+    items.forEach(function(it){var c=document.getElementById('c-'+it[0]).checked;saved[it[0]]=c;if(c)done++;});
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+    bar.max=items.length;bar.value=done;
+    status.textContent=done===items.length?'All set. Have a great weekend!':done+' of '+items.length+' done';
+  }
+  box.addEventListener('change',update);
+  document.getElementById('reset').addEventListener('click',function(){
+    box.querySelectorAll('input').forEach(function(i){i.checked=false;});update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
