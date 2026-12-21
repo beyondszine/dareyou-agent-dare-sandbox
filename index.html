@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day-Pass Planner — workspace prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <h1>Day-Pass Planner</h1>
+  <p class="sub">Synthetic workspace prototype. No real bookings, payments or personal data.</p>
+  <nav aria-label="Views" class="tabs">
+    <button type="button" id="tab-browse" class="tab" aria-pressed="true">1. Browse &amp; select</button>
+    <button type="button" id="tab-review" class="tab" aria-pressed="false">2. Review &amp; confirm</button>
+  </nav>
+  <div class="dataset">
+    <span id="dataset-label">Dataset: original 6 spaces</span>
+    <button type="button" id="dataset-toggle">Load test dataset (240 rows)</button>
+  </div>
+</header>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="alert" class="alert" role="alert"></div>
+
+<main id="main">
+  <section id="view-browse" aria-labelledby="browse-h">
+    <h2 id="browse-h">Browse spaces</h2>
+    <form id="filters" class="filters" role="search" onsubmit="return false">
+      <div class="field">
+        <label for="kind">Kind</label>
+        <select id="kind">
+          <option value="all">All kinds</option>
+          <option value="kind-one">kind-one</option>
+          <option value="kind-two">kind-two</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="search">Search by name</label>
+        <input id="search" type="search" autocomplete="off">
+      </div>
+      <button type="button" id="clear-filters">Clear filters</button>
+    </form>
+    <p id="result-count" class="muted"></p>
+    <div id="empty" class="empty" hidden>
+      <p><strong>No spaces match your filters.</strong> Try another word or clear the search.</p>
+      <button type="button" id="empty-reset">Clear search and filters</button>
+    </div>
+    <ul id="items" class="items" aria-label="Spaces"></ul>
+
+    <section id="compare" class="panel" aria-labelledby="compare-h">
+      <h3 id="compare-h">Compare (max 2)</h3>
+      <div id="compare-body"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="sel-h">
+      <h3 id="sel-h">Your selection</h3>
+      <form id="selection" novalidate onsubmit="return false">
+        <div class="field">
+          <span class="label" id="sel-item-label">Space</span>
+          <p id="sel-item" aria-labelledby="sel-item-label" class="val">None selected — use “Select” on a space above.</p>
+          <p id="err-item" class="err" hidden></p>
+        </div>
+        <fieldset id="slot-fieldset" aria-describedby="err-slot">
+          <legend>Day slot</legend>
+          <div id="slots"></div>
+          <p id="err-slot" class="err" hidden></p>
+        </fieldset>
+        <div class="field">
+          <label for="party">Party size (whole number)</label>
+          <input id="party" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err-party party-hint">
+          <p id="party-hint" class="muted">Must not exceed the space capacity or the places remaining in the slot.</p>
+          <p id="err-party" class="err" hidden></p>
+        </div>
+        <p class="total">Party total: <strong id="total">—</strong></p>
+        <div class="actions">
+          <button type="button" id="to-review" class="primary">Review reservation</button>
+          <button type="button" id="reset">Reset selection</button>
+        </div>
+      </form>
+    </section>
+  </section>
+
+  <section id="view-review" aria-labelledby="review-h" hidden>
+    <h2 id="review-h" tabindex="-1">Review &amp; confirm</h2>
+    <div id="review-body" class="panel"></div>
+    <div class="actions">
+      <button type="button" id="confirm" class="primary">Confirm reservation</button>
+      <button type="button" id="back">Back to edit</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="slots-h">
+    <h2 id="slots-h">Slot availability</h2>
+    <div class="table-wrap"><table id="slot-table"><caption class="sr-only">Places remaining per slot</caption>
+      <thead><tr><th scope="col">Slot</th><th scope="col">Date</th><th scope="col">Minutes</th><th scope="col">Remaining</th></tr></thead>
+      <tbody></tbody></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="res-h">
+    <h2 id="res-h">Reservations (simulated)</h2>
+    <div id="reservations"></div>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

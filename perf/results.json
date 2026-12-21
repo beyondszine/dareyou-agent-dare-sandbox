@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-21T10:38:55.125Z",
+  "browser": "Chrome/158.0.8127.107",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "cores": 28,
+  "os": "Linux 7.0.0-48-generic",
+  "notes": "Headless Chrome via CDP, viewport 1365x768 DPR1, CPU 4x slowdown, no network throttling, cache disabled, fresh profile, no extensions.",
+  "overflow": {
+    "390x844": true,
+    "1365x768": true
+  },
+  "smoke": {
+    "replaceOffered": true,
+    "compareRows": [
+      "Meeting nook",
+      "Quiet pod"
+    ],
+    "total": "3500",
+    "records": 1,
+    "remainingAfterConfirm": "1 / 4",
+    "remainingAfterCancel": "3 / 4",
+    "slotTwoAlert": "The slot changed, so your previous selection is no longer valid. Party of 2 exceeds the 1 place remaining in Afternoon. Reduce the party size to 1 or choose another slot.",
+    "partyError": "⚠ Party of 2 exceeds the 1 place remaining in Afternoon. Reduce the party size to 1 or choose another slot.",
+    "emptyShown": true,
+    "afterReset": "6 of 6 spaces shown"
+  },
+  "coldLoadDCLms": [
+    54.6,
+    53.4,
+    56.5,
+    52.8,
+    53.4
+  ],
+  "coldLoadMedianMs": 53.4,
+  "initialJsCssBytesDecoded": 28973,
+  "initialResourcesSeenByNetwork": [
+    {
+      "url": "index.html",
+      "type": "Document",
+      "transferBytes": 4781
+    },
+    {
+      "url": "styles.css",
+      "type": "Stylesheet",
+      "transferBytes": 4234
+    },
+    {
+      "url": "app.js",
+      "type": "Script",
+      "transferBytes": 14948
+    },
+    {
+      "url": "logic.js",
+      "type": "Script",
+      "transferBytes": 10383
+    }
+  ],
+  "interaction": [
+    {
+      "rafPresentMs": 39,
+      "shown": "39 of 240 spaces shown",
+      "eventTimingOver16ms": []
+    },
+    {
+      "rafPresentMs": 21.2,
+      "shown": "39 of 240 spaces shown",
+      "eventTimingOver16ms": []
+    },
+    {
+      "rafPresentMs": 29.9,
+      "shown": "39 of 240 spaces shown",
+      "eventTimingOver16ms": []
+    },
+    {
+      "rafPresentMs": 28.8,
+      "shown": "39 of 240 spaces shown",
+      "eventTimingOver16ms": []
+    },
+    {
+      "rafPresentMs": 21.8,
+      "shown": "39 of 240 spaces shown",
+      "eventTimingOver16ms": []
+    }
+  ],
+  "interactionEventTimingMs": [
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "interactionEventTimingMedianMs": 16,
+  "interactionRafMs": [
+    39,
+    21.2,
+    29.9,
+    28.8,
+    21.8
+  ],
+  "interactionRafMedianMs": 28.8
+}
