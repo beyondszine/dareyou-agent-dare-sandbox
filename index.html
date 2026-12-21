@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A two-day weekend plan for two friends, with rain backups and a packing checklist.">
+<title>Weekend Planner · Sam &amp; Jo's Riverside Weekend</title>
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --ink: #1f2430;
+    --muted: #4a5163;
+    --sat: #b8430f;       /* 5.6:1 on white */
+    --sat-soft: #fdecdf;
+    --sun: #1d5e8c;       /* 7:1 on white */
+    --sun-soft: #e3eff8;
+    --rain: #3d4a6b;
+    --rain-soft: #eceff6;
+    --ok: #1e6b3a;
+    --focus: #6b3fd4;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  a { color: var(--sun); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--ink); color: #fff; padding: .5rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: .5rem; top: .5rem; }
+
+  header.hero {
+    padding: 2rem 1.25rem 1.5rem;
+    background: linear-gradient(160deg, var(--sat-soft), var(--sun-soft));
+    border-bottom: 1px solid #e6dfd4;
+  }
+  .wrap { max-width: 64rem; margin: 0 auto; }
+  .hero h1 { margin: 0 0 .25rem; font-size: clamp(1.6rem, 6vw, 2.5rem); line-height: 1.15; }
+  .hero p { margin: .25rem 0; color: var(--muted); max-width: 40rem; }
+  .who { font-weight: 600; color: var(--ink) !important; }
+
+  nav.jump { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  nav.jump a {
+    display: inline-block; padding: .55rem .95rem; min-height: 44px;
+    border-radius: 999px; background: var(--surface); color: var(--ink);
+    text-decoration: none; font-weight: 600; border: 1px solid #d9d2c6;
+  }
+  nav.jump a:hover { border-color: var(--ink); }
+
+  main { padding: 1.25rem; }
+  .days { display: grid; gap: 1.25rem; }
+
+  .day {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid #e6dfd4; overflow: hidden;
+  }
+  .day > h2 {
+    margin: 0; padding: 1rem 1.25rem; font-size: 1.35rem; color: #fff;
+    display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+  }
+  .day > h2 small { font-weight: 500; font-size: .9rem; opacity: .95; }
+  .day.sat > h2 { background: var(--sat); }
+  .day.sun > h2 { background: var(--sun); }
+
+  ol.plan { list-style: none; margin: 0; padding: .5rem 1.25rem 0; }
+  ol.plan li {
+    display: grid; grid-template-columns: 4.5rem 1fr; gap: .75rem;
+    padding: .9rem 0; border-bottom: 1px dashed #e2dbcf;
+  }
+  ol.plan li:last-child { border-bottom: 0; }
+  time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .act h3 { margin: 0; font-size: 1.05rem; }
+  .act p { margin: .2rem 0 0; color: var(--muted); }
+  .emoji { margin-right: .3rem; }
+
+  aside.rain {
+    margin: .75rem 1.25rem 1.25rem; padding: 1rem 1.1rem;
+    border-radius: 10px; background: var(--rain-soft);
+    border-left: 6px solid var(--rain);
+  }
+  aside.rain h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--rain); }
+  aside.rain ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+  aside.rain li { margin: .2rem 0; }
+
+  section.checklist {
+    margin-top: 1.25rem; background: var(--surface); border-radius: var(--radius);
+    border: 1px solid #e6dfd4; padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .checklist h2 { margin: 0 0 .25rem; font-size: 1.35rem; }
+  .checklist .hint { margin: 0 0 .75rem; color: var(--muted); }
+  .progress-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+  progress {
+    flex: 1; height: 12px; appearance: none; -webkit-appearance: none;
+    border: 0; border-radius: 999px; background: #ece6dc; overflow: hidden;
+  }
+  progress::-webkit-progress-bar { background: #ece6dc; border-radius: 999px; }
+  progress::-webkit-progress-value { background: var(--ok); border-radius: 999px; }
+  progress::-moz-progress-bar { background: var(--ok); border-radius: 999px; }
+  #count { font-weight: 700; min-width: 4.5rem; text-align: right; }
+
+  fieldset { border: 0; margin: 0 0 1rem; padding: 0; }
+  legend { font-weight: 700; margin-bottom: .35rem; padding: 0; }
+  .check {
+    display: flex; align-items: center; gap: .75rem;
+    min-height: 44px; padding: .35rem .5rem; border-radius: 8px; cursor: pointer;
+  }
+  .check:hover { background: #f6f2ea; }
+  .check input { width: 1.35rem; height: 1.35rem; accent-color: var(--ok); flex: none; margin: 0; }
+  .check input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  button {
+    font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1rem;
+    border-radius: 10px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { background: var(--ink); color: #fff; }
+  #done-msg { margin: 0; font-weight: 600; color: var(--ok); }
+
+  footer { padding: 1.5rem 1.25rem 2.5rem; color: var(--muted); font-size: .9rem; text-align: center; }
+
+  @media (min-width: 48rem) {
+    header.hero, main { padding-left: 2rem; padding-right: 2rem; }
+    .days { grid-template-columns: 1fr 1fr; align-items: start; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media print {
+    nav.jump, .actions, .skip { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the plan</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Our Riverside Weekend</h1>
+    <p class="who">A plan for Sam &amp; Jo: two friends, one bike each, zero alarms before 8.</p>
+    <p>Below you'll find both days, a rain plan for each one (just in case), and a checklist you can tick off as you pack. Your ticks are saved in this browser, so nothing gets lost if you close the tab.</p>
+    <nav class="jump" aria-label="Jump to section">
+      <a href="#saturday">Saturday</a>
+      <a href="#sunday">Sunday</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="days">
+    <section class="day sat" id="saturday" aria-labelledby="sat-title">
+      <h2 id="sat-title">Saturday <small>Get outside</small></h2>
+      <ol class="plan">
+        <li>
+          <time datetime="09:00">09:00</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🥐</span>Slow breakfast at the bakery</h3>
+            <p>Cardamom buns and coffee by the window. Order one extra for the ride.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="10:30">10:30</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🚲</span>Riverside bike loop (14 km)</h3>
+            <p>Flat and easy, with a stop at the old lock gates for photos.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="13:00">13:00</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🧺</span>Picnic in Willow Park</h3>
+            <p>Grab cheese, fruit and lemonade at the market on the way in.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="16:00">16:00</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🛶</span>Kayak hire, one hour</h3>
+            <p>Gentle paddle upstream. Life jackets are provided at the dock.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="19:30">19:30</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🍕</span>Wood-fired pizza and sunset</h3>
+            <p>Terrace table if it's warm. Loser of the card game pays for dessert.</p>
+          </div>
+        </li>
+      </ol>
+      <aside class="rain" aria-labelledby="sat-rain">
+        <h3 id="sat-rain"><span aria-hidden="true">☔ </span>If it rains on Saturday</h3>
+        <p>No problem. Keep breakfast and dinner, and swap the middle of the day for:</p>
+        <ul>
+          <li>Climbing wall at the old warehouse (shoes for rent)</li>
+          <li>Lunch at the covered food hall instead of the picnic</li>
+          <li>Afternoon at the city museum's free gallery</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="day sun" id="sunday" aria-labelledby="sun-title">
+      <h2 id="sun-title">Sunday <small>Take it easy</small></h2>
+      <ol class="plan">
+        <li>
+          <time datetime="09:30">09:30</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🧘</span>Gentle yoga in the park</h3>
+            <p>Free community class. Bring a towel if you don't have a mat.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="11:00">11:00</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🍳</span>Brunch at Corner Café</h3>
+            <p>Booked for two under "Jo". Shakshuka is the house favourite.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="13:00">13:00</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🛍️</span>Flea market treasure hunt</h3>
+            <p>Five-euro challenge: find each other the weirdest gift.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="16:00">16:00</time>
+          <div class="act">
+            <h3><span class="emoji" aria-hidden="true">🌄</span>Short hike to Lookout Hill</h3>
+            <p>About 45 minutes up. Great view to end the weekend on.</p>
+          </div>
+        </li>
+      </ol>
+      <aside class="rain" aria-labelledby="sun-rain">
+        <h3 id="sun-rain"><span aria-hidden="true">☔ </span>If it rains on Sunday</h3>
+        <p>Brunch stays. Then trade the outdoor bits for something cosy:</p>
+        <ul>
+          <li>Board-game café (reserve a table, it fills up)</li>
+          <li>Matinee at the little independent cinema</li>
+          <li>Bake the bakery's buns at home with a takeaway recipe card</li>
+        </ul>
+      </aside>
+    </section>
+  </div>
+
+  <section class="checklist" id="checklist" aria-labelledby="check-title">
+    <h2 id="check-title">Weekend checklist</h2>
+    <p class="hint">Tick things off as you go. Your progress stays saved in this browser only, with no account and no server.</p>
+
+    <div class="progress-row">
+      <progress id="bar" max="1" value="0" aria-label="Checklist progress"></progress>
+      <span id="count" aria-live="polite">0 / 0</span>
+    </div>
+
+    <form id="check-form" onsubmit="return false">
+      <div class="checklist-grid">
+        <fieldset>
+          <legend>Book &amp; confirm</legend>
+          <label class="check"><input type="checkbox" name="book-kayak"><span>Reserve kayaks for Saturday 16:00</span></label>
+          <label class="check"><input type="checkbox" name="book-brunch"><span>Confirm Sunday brunch</span></label>
+          <label class="check"><input type="checkbox" name="check-weather"><span>Check the forecast on Friday night</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Pack</legend>
+          <label class="check"><input type="checkbox" name="pack-rain"><span>Rain jackets (both of us!)</span></label>
+          <label class="check"><input type="checkbox" name="pack-water"><span>Water bottles &amp; sunscreen</span></label>
+          <label class="check"><input type="checkbox" name="pack-blanket"><span>Picnic blanket</span></label>
+          <label class="check"><input type="checkbox" name="pack-towel"><span>Towel or yoga mat</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Before we leave</legend>
+          <label class="check"><input type="checkbox" name="bikes"><span>Pump bike tyres</span></label>
+          <label class="check"><input type="checkbox" name="cash"><span>€5 each for the flea market</span></label>
+          <label class="check"><input type="checkbox" name="charge"><span>Charge phones</span></label>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button type="button" id="reset">Clear all ticks</button>
+        <p id="done-msg" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Made with plain HTML, CSS and a little JavaScript. Have a lovely weekend, Sam &amp; Jo!</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "weekend-planner:checklist:v1";
+  var form = document.getElementById("check-form");
+  var boxes = Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+  var bar = document.getElementById("bar");
+  var count = document.getElementById("count");
+  var done = document.getElementById("done-msg");
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save() {
+    var state = {};
+    boxes.forEach(function (b) { if (b.checked) state[b.name] = true; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: state stays in page */ }
+  }
+  function render() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    bar.max = boxes.length;
+    bar.value = n;
+    count.textContent = n + " / " + boxes.length;
+    done.textContent = n === boxes.length ? "All set. Enjoy the weekend! 🎉" : "";
+  }
+
+  var state = load();
+  boxes.forEach(function (b) { b.checked = !!state[b.name]; });
+  render();
+
+  form.addEventListener("change", function () { save(); render(); });
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    save(); render();
+    boxes[0].focus();
+  });
+})();
+</script>
+</body>
+</html>
