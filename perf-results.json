@@ -1,0 +1,37 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "settings": "viewport 1365x768, DPR 1, CPU 4x, no network throttling, cache disabled, headless",
+  "url": "http://localhost:8799/index.html?dataset=perf",
+  "domContentLoadedMs": {
+    "samples": [
+      31.1,
+      69.3,
+      69.5,
+      67.8,
+      72.9
+    ],
+    "median": 69.3,
+    "targetMs": 1500
+  },
+  "filterKindOneSearch3Ms": {
+    "samples": [
+      14.2,
+      11.4,
+      13.2,
+      11.2,
+      11.9
+    ],
+    "median": 11.9,
+    "targetMs": 100,
+    "resultCount": "39 spaces shown"
+  },
+  "initialJsCssBytes": {
+    "files": {
+      "styles.css": 2871,
+      "logic.js": 10294,
+      "app.js": 11573
+    },
+    "totalDecodedBytes": 24738,
+    "targetBytes": 358400
+  }
+}

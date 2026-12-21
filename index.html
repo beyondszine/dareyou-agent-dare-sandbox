@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day-Pass Planner: creative workspace prototype</title>
+<meta name="description" content="Prototype planner for creative workspace day passes, using synthetic data only.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <h1>Day-Pass Planner</h1>
+  <p class="sub">Synthetic prototype. No real bookings, payments or personal data.</p>
+  <nav aria-label="Views">
+    <button type="button" id="nav-browse" class="tab" aria-current="page">1. Browse and select</button>
+    <button type="button" id="nav-review" class="tab">2. Review and confirm</button>
+  </nav>
+  <p class="dataset">Dataset: <strong id="dataset-name">Original 6 spaces</strong>
+    <button type="button" id="toggle-dataset">Load test dataset (240 rows)</button></p>
+</header>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="alert" class="alert" role="alert" hidden></div>
+
+<main id="main" tabindex="-1">
+<section id="view-browse" aria-labelledby="h-browse">
+  <h2 id="h-browse">Browse spaces</h2>
+  <div class="filters">
+    <label for="kind">Kind</label>
+    <select id="kind">
+      <option value="all">All kinds</option>
+      <option value="kind-one">kind-one</option>
+      <option value="kind-two">kind-two</option>
+    </select>
+    <label for="search">Search by name</label>
+    <input id="search" type="search" autocomplete="off">
+    <button type="button" id="reset-filters">Clear filters</button>
+  </div>
+  <p id="result-count" class="muted"></p>
+  <div id="empty" class="empty" hidden>
+    <p><strong>No spaces match.</strong> Try another name or kind.</p>
+    <button type="button" id="empty-reset">Clear search and filters</button>
+  </div>
+  <ul id="list" class="cards"></ul>
+
+  <section id="compare-panel" aria-labelledby="h-compare">
+    <h2 id="h-compare">Compare (up to 2)</h2>
+    <p id="compare-empty" class="muted">Use "Compare" on a space to add it here.</p>
+    <table id="compare-table" hidden>
+      <caption class="sr-only">Comparison of selected spaces</caption>
+      <thead><tr><th scope="col">Space</th><th scope="col">Price per person</th><th scope="col">Capacity</th><th scope="col">Duration</th><th scope="col">Action</th></tr></thead>
+      <tbody id="compare-body"></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-book">
+    <h2 id="h-book">Your selection</h2>
+    <p>Space: <strong id="sel-item">none selected</strong></p>
+    <p id="err-item" class="field-error" hidden></p>
+    <fieldset>
+      <legend>Day slot</legend>
+      <div id="slots"></div>
+    </fieldset>
+    <p id="err-slot" class="field-error" hidden></p>
+    <label for="party">Party size (whole number)</label>
+    <input id="party" inputmode="numeric" value="1" aria-describedby="err-party">
+    <p id="err-party" class="field-error" hidden></p>
+    <p id="notice" class="notice" hidden></p>
+    <p class="total">Party total: <strong id="total">-</strong></p>
+    <div class="actions">
+      <button type="button" id="to-review" class="primary">Review selection</button>
+      <button type="button" id="reset">Reset selection</button>
+    </div>
+  </section>
+</section>
+
+<section id="view-review" aria-labelledby="h-review" hidden>
+  <h2 id="h-review">Review and confirm</h2>
+  <dl id="review-summary" class="summary"></dl>
+  <div class="actions">
+    <button type="button" id="confirm" class="primary">Confirm reservation</button>
+    <button type="button" id="back">Back to selection</button>
+  </div>
+  <h2>Reservations</h2>
+  <p id="no-res" class="muted">No reservations yet.</p>
+  <ul id="reservations" class="cards"></ul>
+  <details><summary>Inspect raw state (JSON)</summary><pre id="raw"></pre></details>
+</section>
+</main>
+<footer><p>Prototype built by Hermes Agent for a DareYou Dare. Uses synthetic data only.</p></footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
